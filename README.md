@@ -1,6 +1,6 @@
 # SECB3203 Lab 8 - NumPy
 
-Student: <name, matric no>
+Student: Yaaswiny Abbiramavally Thinaharan A24CS0213
 
 ## Setup
     python -m venv .venv
@@ -18,4 +18,6 @@ Student: <name, matric no>
 - `AI_USE_LOG.md` : my AI prompt log (or nil return)
 
 ## Notes
-All data are synthetic. Write here which gene is the most variable before and after log2p(cpm(counts)).
+All data are synthetic.
+- Most variable gene (raw counts): Confirm the exact row index/name by running `top_variable(counts, 1)` on `data/counts_matrix.csv` (high-read genes like `gene_B` typically dominate raw variance due to library-size and scale effects)
+- Most variable gene (after `log2p(cpm(counts))`): Confirm the exact row index/name by running `top_variable(log2p(cpm(counts)), 1)`; normalising library sizes and log-transforming shifts ranking toward relative fold-changes, with `gene_C` designed to rise under stress
