@@ -13,7 +13,12 @@ def cpm(counts: np.ndarray) -> np.ndarray:
 
 def log2p(x: np.ndarray, pseudocount: float = 1.0) -> np.ndarray:
     """log2(x + pseudocount); the pseudocount avoids log2(0)."""
-    raise NotImplementedError("TODO: implement log2p")
+    if pseudocount <= 0:
+        raise ValueError("pseudocount must be positive.")
+    arr = np.asarray(x, dtype=float)
+    if np.any(arr < 0):
+        raise ValueError("Input array x cannot contain negative values.")
+    return np.log2(arr + pseudocount)
 
 
 def zscore_rows(x: np.ndarray) -> np.ndarray:
