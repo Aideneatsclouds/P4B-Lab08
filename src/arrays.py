@@ -4,7 +4,11 @@ import numpy as np
 
 def cpm(counts: np.ndarray) -> np.ndarray:
     """Counts per million, computed per sample (column)."""
-    raise NotImplementedError("TODO: implement cpm")
+    arr = np.asarray(counts, dtype=float)
+    col_sums = arr.sum(axis=0)
+    if np.any(col_sums == 0):
+        raise ValueError("Sample total counts cannot be zero.")
+    return (arr / col_sums) * 1_000_000
 
 
 def log2p(x: np.ndarray, pseudocount: float = 1.0) -> np.ndarray:
